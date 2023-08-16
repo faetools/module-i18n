@@ -1,33 +1,10 @@
 {{ define "main" }}
 
-{{ $Pages := .Pages }}
-
-{{ if .IsHome }}
-  {{ $Pages = where site.RegularPages "Type" "in" .Site.Params.mainSections }}
-{{ end }}
-
-{{ if .Site.Params.excerpts }}
-
-{{- range $Pages }}
 <article>
-  <header>
-    <h1>{{ .Title }}</h1>
-    {{ if .Date }}<time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "January 02, 2006" }}</time>{{ end }}
-  </header>
-  {{ .Summary }}
-  {{- if .Truncated }}
-    <div class="more"><a href="{{ .RelPermalink }}">read more</a></div>
-  {{- end }}
-</article>
-{{- end }}
-
-{{ else }}
-
-<article>
-  <header><h1>{{ .Title | default "Posts" | humanize }}</h1></header>
-  {{ if $Pages }}
+  <header><h1>{{ .Title }}</h1></header>
+  {{ with .Pages }}
   <ul class="archive">
-    {{- range $Pages }}
+    {{- range . }}
     <li>
       {{ if .Date }}<time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006-01-02" }}</time>{{ end }}
       <a href="{{ .Permalink }}">{{ .Title }}</a>
@@ -37,7 +14,5 @@
 {{- end }}
   {{ .Content }}
 </article>
-
-{{ end }}
 
 {{ end }}
