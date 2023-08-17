@@ -1,3 +1,5 @@
 github.com/faetools/dygo v0.0.26/go.mod h1:tuaX6w/D6ThszbcDIJ2HutqfWi7+BLoBorCLOmFyNfo=
+github.com/faetools/dygo v0.0.27 h1:sLtdCGqiv+Pnt2kTy33GhWJqDNrROtqEdkYQ+Y3aU68=
+github.com/faetools/dygo v0.0.27/go.mod h1:tuaX6w/D6ThszbcDIJ2HutqfWi7+BLoBorCLOmFyNfo=
 github.com/faetools/module-js-bundler v0.0.0-20230806223934-30fe84480377/go.mod h1:EvQV79t+yk0uflO/Mp622FFN13k3yenpgPoGvBzaYBM=
 github.com/faetools/module-js-bundler v0.0.0-20230816213737-d4f6daee9a95/go.mod h1:Ty+OVxzJtqB9JNo9P3p/ZCmaPtVwNo6alkcFscTremQ=

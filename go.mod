@@ -1,4 +1,4 @@
-module github.com/faetools/module-query-params
+module github.com/faetools/module-i18n
 
 go 1.21.0
 
