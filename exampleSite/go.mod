@@ -4,4 +4,6 @@ go 1.23.2
 
 replace github.com/faetools/module-i18n => ../
 
-require github.com/faetools/module-i18n v0.0.0-20230816213743-32351f489a9a // indirect
+require (
+	github.com/faetools/module-i18n v0.0.0-20230816213743-32351f489a9a // indirect
+)
