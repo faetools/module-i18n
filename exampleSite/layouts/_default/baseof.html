@@ -1,38 +1,37 @@
 <!DOCTYPE html>
 <html lang="{{ .Site.Language.Locale | default "en" }}">
 
-<head>
-	<title>{{ with .Title }}{{ . }} | {{ end }}{{ .Site.Title }}</title>
-	<meta charset="utf-8">
-	{{- if or .Description .Site.Params.description }}
-	<meta name="description" content="{{ .Description | default .Site.Params.description }}">
-	{{- end }}
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<head>
+		<title>{{ with .Title }}{{ . }} | {{ end }}{{ .Site.Title }}</title>
+		<meta charset="utf-8">
+		{{- if or .Description .Site.Params.description }}
+			<meta name="description" content="{{ .Description | default .Site.Params.description }}">
+		{{- end }}
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-	{{- range .AllTranslations -}}
-		<link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}" title="{{ .Title }}">
-	{{ end -}}
-</head>
+		{{- range .AllTranslations -}}
+			<link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}" title="{{ .Title }}">
+		{{ end -}}
+	</head>
 
-<header>
-  {{ if not (gt (len .Site.Menus) 1) }}
-    <a href="{{ .Site.BaseURL }}" class="title">{{ .Site.Title }}</a>
-  {{ end }}
-  {{ range $menu, $items := .Site.Menus }}
-    <nav>
-    {{ range $items }}
-      <a href="{{ .URL }}">{{ .Name }}</a>
-    {{ end }}
-    </nav>
-  {{ end }}
-</header>
+	<header>
+		{{ if not (gt (len .Site.Menus) 1) }}
+			<a href="{{ .Site.BaseURL }}" class="title">{{ .Site.Title }}</a>
+		{{ end }}
+		{{ range $menu, $items := .Site.Menus }}
+			<nav>
+				{{ range $items }}
+					<a href="{{ .URL }}">{{ .Name }}</a>
+				{{ end }}
+			</nav>
+		{{ end }}
+	</header>
 
+	<body>
+		{{- block "main" . }}{{- end }}
 
-<body>
-{{- block "main" . }}{{- end }}
+		{{ partial "footer/js" . }}
 
-{{ partial "footer/js" . }}
-
-</body>
+	</body>
 
 </html>

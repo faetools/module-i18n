@@ -1,31 +1,29 @@
 {{ define "main" }}
-
 <article>
-  <header><h1>{{ .Title }}</h1></header>
+	<header><h1>{{ .Title }}</h1></header>
 
-  {{ with .AllTranslations }}
-  <p>This page is available in translations:</p>
-  <ul>
-    {{- range . }}
-    <li>
-      {{ if .Date }}<time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006-01-02" }}</time>{{ end }}
-      <a href="{{ .RelPermalink }}">{{ T .Language.Params.LanguageName }}: {{ .Title }}</a>
-    </li>
-    {{- end }}
-  </ul>
-  {{- end }}
+	{{ with .AllTranslations }}
+		<p>This page is available in translations:</p>
+		<ul>
+			{{- range . }}
+				<li>
+					{{ if .Date }}<time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006-01-02" }}</time>{{ end }}
+					<a href="{{ .RelPermalink }}">{{ T .Language.Params.LanguageName }}: {{ .Title }}</a>
+				</li>
+			{{- end }}
+		</ul>
+	{{- end }}
 
-  {{ with .Pages }}
-  <ul class="archive">
-    {{- range . }}
-    <li>
-      {{ if .Date }}<time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006-01-02" }}</time>{{ end }}
-      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-    </li>
-    {{- end }}
-</ul>
-{{- end }}
-  {{ .Content }}
+	{{ with .Pages }}
+		<ul class="archive">
+			{{- range . }}
+				<li>
+					{{ if .Date }}<time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006-01-02" }}</time>{{ end }}
+					<a href="{{ .RelPermalink }}">{{ .Title }}</a>
+				</li>
+			{{- end }}
+		</ul>
+	{{- end }}
+	{{ .Content }}
 </article>
-
 {{ end }}
