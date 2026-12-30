@@ -2,3 +2,33 @@
 # module-i18n
 
 ![Template Coverage](https://img.shields.io/badge/template_coverage-100%25-brightgreen)
+
+<h3 align="center">Links that open a page in the reader's language</h3>
+
+A Hugo module for sites in several languages. A link to any page can name a language, as in `https://example.org/about/?lang=de`, and the reader lands on that translation of the page, if there is one. So one link will do for a newsletter or an app that knows the reader's language but not the addresses of the translations. The module also has the names of the languages in each other, for a language menu.
+
+## Usage
+
+Import the module in the configuration of the site or module:
+
+```yaml
+module:
+  imports:
+    - path: github.com/faetools/module-i18n
+```
+
+Its script goes into the bundle of [module-js-bundler](https://github.com/faetools/module-js-bundler), so each page needs `{{ partial "footer/js" . }}`. It finds the translations by the links in the page's head, which [module-head](https://github.com/faetools/module-head) writes, or this:
+
+```go-html-template
+{{ range .AllTranslations }}
+	<link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}">
+{{ end }}
+```
+
+For a language menu, `T` translates the names English, German, French and Simplified Chinese into the language of the page:
+
+```go-html-template
+{{ range .AllTranslations }}
+	<a href="{{ .RelPermalink }}">{{ T .Language.Params.languageName }}</a>
+{{ end }}
+```
